@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokyo Ghoul | Central AFK</title>
+<style>
+:root{color-scheme:dark;--red:#e11d48;--bg:#09090d;--panel:#15151d;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 5%,#4b0718 0,transparent 32%),var(--bg);color:#f7f1f3;font:16px Arial,sans-serif}
+header{padding:25px 18px;background:linear-gradient(120deg,#18050c,#310816);border-bottom:1px solid #7f1734}
+h1{margin:0;color:#ff315f;letter-spacing:2px;font-size:25px}header p{color:#d7aab6;margin:8px 0 0}
+main{max-width:760px;margin:22px auto;padding:0 14px}.panel{background:#15151d;border:1px solid #3b2630;border-radius:15px;padding:18px;margin-bottom:15px;box-shadow:0 8px 30px #0007}
+h2{font-size:18px;margin:0 0 14px;color:#ff5579}label{display:block;color:#ddd;margin:12px 0 6px}
+input,select{width:100%;padding:13px;border-radius:9px;border:1px solid #563040;background:#0c0c12;color:white;font-size:16px}
+button{border:0;border-radius:10px;padding:13px 16px;background:#c91442;color:white;font-weight:bold;font-size:15px;margin:12px 7px 0 0}
+button.secondary{background:#38313a}#status{color:#ff7996;font-weight:bold}.small{color:var(--muted);font-size:13px;line-height:1.5}
+.log{background:#09090e;padding:12px;border-radius:9px;min-height:50px;color:#c9c2c7;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header><h1>TOKYO GHOUL</h1><p>Central pessoal • tema inspirado em Kaneki</p></header>
+<main>
+<section class="panel"><h2>CONTROLE DE FARM</h2>
+<p>Estado: <span id="status">Painel aberto — sem conexão com Roblox</span></p>
+<label for="local">Local onde você quer farmar</label><input id="local" placeholder="Ex.: Área do Boss / mapa...">
+<label for="atividade">Atividade</label><select id="atividade"><option>Farm AFK</option><option>Farm de inimigos</option><option>Farm de Boss</option></select>
+<button onclick="salvar()">Salvar configuração</button><button class="secondary" onclick="limpar()">Limpar</button>
+</section>
+<section class="panel"><h2>REGISTRO</h2><div class="log" id="log">Painel iniciado.</div></section>
+<section class="panel"><h2>IMPORTANTE</h2><p class="small">Este é um protótipo visual hospedável no GitHub Pages. Os campos e botões funcionam apenas nesta página: ele ainda NÃO controla Roblox, não mantém o jogo aberto e não executa farm automático. Para isso seria necessário um serviço de nuvem compatível com Roblox.</p></section>
+</main>
+<script>
+function salvar(){let l=document.getElementById('local').value.trim()||'Não informado';let a=document.getElementById('atividade').value;document.getElementById('log').textContent='Configuração salva neste painel.\\nLocal: '+l+'\\nAtividade: '+a;document.getElementById('status').textContent='Configuração salva (sem conexão com Roblox)'}
+function limpar(){document.getElementById('local').value='';document.getElementById('log').textContent='Campos limpos.';document.getElementById('status').textContent='Painel aberto — sem conexão com Roblox'}
+</script>
+</body></html>
